@@ -1,0 +1,40 @@
+[
+  {
+    "path": "audio/coin_drop.mp3",
+    "url": "audio/coin_drop.mp3"
+  },
+  {
+    "path": "audio/coin_pickup.mp3",
+    "url": "audio/coin_pickup.mp3"
+  },
+  {
+    "path": "audio/gold_sack.mp3",
+    "url": "audio/gold_sack.mp3"
+  },
+  {
+    "path": "audio/lose.mp3",
+    "url": "audio/lose.mp3"
+  },
+  {
+    "path": "audio/symbol_win.mp3",
+    "url": "audio/symbol_win.mp3"
+  },
+  {
+    "path": "coin/coin.atlas",
+    "url": "coin/coin.atlas"
+  },
+  {
+    "path": "coin/coin.json",
+    "url": "coin/coin.json",
+    "kind": "skeleton-json"
+  },
+  {
+    "path": "coin/coin.png",
+    "url": "coin/coin.png"
+  },
+  {
+    "path": "sound_events.json",
+    "url": "sound_events.json",
+    "kind": "json"
+  }
+]

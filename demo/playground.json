@@ -1,0 +1,8 @@
+{
+  "edition": "demo",
+  "assets": [
+    "assets/assets/manifest.json"
+  ],
+  "events": "sound_events.json",
+  "save": "browser"
+}
