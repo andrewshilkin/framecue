@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>FrameCue</title>
+  <style>
+    /* Graphite + Electric Blue, the devtool's palette (src/devtool/ui.ts): the bar reads as part of it. */
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; display: flex; flex-direction: column; background: #101418; color: #E3EAF1;
+      font: 13px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    .bar {
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      padding: 9px 18px; background: #0C1015; border-bottom: 1px solid #303B46;
+    }
+    .bar .name { font-weight: 600; }
+    .bar .name span { color: #94A3B2; font-weight: 400; }
+    .bar .how { color: #A9B6C3; font-size: 12px; }
+    .bar .how b { color: #E3EAF1; font-weight: 600; }
+    .bar .spacer { flex: 1; }
+    .runtimes { display: flex; border: 1px solid #303B46; border-radius: 6px; overflow: hidden; }
+    .runtimes a { padding: 4px 10px; font-size: 11px; font-weight: 600; color: #94A3B2; text-decoration: none; }
+    .runtimes a.active { background: #17304D; color: #55C8FF; }
+    .bar button, .bar label.button {
+      font: inherit; font-size: 12px; color: #E3EAF1; background: #26313C; border: 1px solid #303B46; border-radius: 6px;
+      padding: 4px 10px; cursor: pointer;
+    }
+    .bar button:hover, .bar label.button:hover { border-color: #3E4B58; background: #2D3A47; }
+    .bar input[type=file] { display: none; }
+    #status { color: #6B7A89; font-size: 12px; }
+    #status.bad { color: #F06464; }
+    body:not(.save-browser) .static-only { display: none; }
+    /* One page, two editions: the product (playground) and the marketing demo. */
+    body:not(.edition-demo) .demo-only, body:not(.edition-playground) .playground-only { display: none !important; }
+    #url-dialog { width: min(560px, calc(100vw - 32px)); padding: 20px 22px; border: 1px solid #303B46; border-radius: 12px; background: #181F26; color: #E3EAF1; }
+    #url-dialog::backdrop { background: rgba(10, 13, 16, .72); }
+    #url-dialog h2 { margin: 0 0 6px; font-size: 16px; }
+    #url-dialog p { margin: 0 0 12px; color: #A9B6C3; font-size: 12px; }
+    #url-dialog input { width: 100%; font: inherit; padding: 8px 10px; border-radius: 6px; border: 1px solid #303B46; background: #101418; color: #E3EAF1; }
+    #url-dialog .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+    #url-dialog button { font: inherit; font-size: 13px; border-radius: 6px; padding: 6px 14px; cursor: pointer; color: #E3EAF1; background: #26313C; border: 1px solid #303B46; }
+    #url-dialog button.primary { background: #3B91F7; border-color: #3B91F7; color: #fff; font-weight: 600; }
+    #playground { flex: 1; min-height: 0; position: relative; }
+    body.fresh #playground .play-button { animation: attention 1.4s ease-in-out infinite; border-color: #3B91F7; }
+    /* A ring, not a glow: it says "start here" and stops once pressed. */
+    @keyframes attention {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(59, 145, 247, 0); }
+      50% { box-shadow: 0 0 0 4px rgba(59, 145, 247, .45); }
+    }
+    .runtimes[hidden] { display: none; }
+    .project-pick { display: flex; align-items: center; gap: 6px; color: #94A3B2; font-size: 12px; }
+    .project-pick[hidden] { display: none; }
+    .project-pick select {
+      font: inherit; font-size: 12px; color: #E3EAF1; background: #101418; border: 1px solid #3B91F7; border-radius: 6px;
+      padding: 4px 8px; min-width: 180px;
+    }
+    #about {
+      width: min(520px, calc(100vw - 32px)); padding: 0; border: 1px solid #303B46; border-radius: 12px;
+      background: #181F26; color: #E3EAF1; box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+    }
+    #about::backdrop { background: rgba(10, 13, 16, .72); }
+    #about .body { padding: 22px 24px 8px; }
+    #about h2 { margin: 0 0 4px; font-size: 18px; }
+    #about .tag { color: #55C8FF; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+    #about p { margin: 10px 0; color: #A9B6C3; }
+    #about p b { color: #E3EAF1; font-weight: 600; }
+    #about ul { margin: 10px 0; padding-left: 18px; color: #A9B6C3; }
+    #about li { margin: 4px 0; }
+    #about .note { font-size: 12px; color: #6B7A89; }
+    #about .actions { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 24px 20px; }
+    #about button {
+      font: inherit; font-size: 13px; border-radius: 6px; padding: 6px 14px; cursor: pointer;
+      color: #E3EAF1; background: #26313C; border: 1px solid #303B46;
+    }
+    #about button.primary { background: #3B91F7; border-color: #3B91F7; color: #fff; font-weight: 600; }
+    #about button:hover { filter: brightness(1.1); }
+    body.dragging #playground::after {
+      content: 'Drop a Spine export (.json/.skel + .atlas + images) and audio files'; position: absolute; inset: 12px; z-index: 5;
+      display: flex; align-items: center; justify-content: center; border: 2px dashed #3B91F7; border-radius: 12px;
+      background: #101418e6; color: #E3EAF1; font-size: 15px; pointer-events: none;
+    }
+  </style>
+  <script data-goatcounter="https://shilkinandrey.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="bar">
+    <span class="name"><span id="title">FrameCue</span> <span class="demo-only">· demo</span><span class="playground-only">· playground</span></span>
+    <span class="how demo-only">Press <b>▶ Play</b>, drag a marker along the timeline, click one to change its sound, volume or channel. <b>? Guide</b> walks you through it.</span>
+    <label id="project-pick" class="project-pick" title="The projects this playground offers (projects.json): picking one loads its Spine exports and sounds" hidden>Project
+      <select id="project"></select></label>
+    <span class="spacer"></span>
+    <span id="status"></span>
+    <label class="button demo-only" title="Or drop files anywhere on the page">Load your Spine files<input id="pick" type="file" multiple></label>
+    <label class="button playground-only" title="Spine exports (.json/.skel, .atlas, images) and sounds. Or drop them anywhere on the page.">Open files<input id="pick-files" type="file" multiple></label>
+    <label class="button playground-only" title="A whole folder of exports and sounds">Open folder<input id="pick-folder" type="file" webkitdirectory multiple></label>
+    <button id="from-url" class="playground-only" title="Load a folder hosted on a web server, from its manifest.json">From URL</button>
+    <button id="open-events" class="playground-only" title="Open a sound_events.json from your computer; Save writes back to it">Open sound_events.json</button>
+    <button id="reset" class="static-only demo-only" title="Your edits are kept in this browser. This drops them.">↺ Shipped sounds</button>
+    <button id="about-open" class="demo-only" title="What this page is">About</button>
+    <span class="runtimes playground-only"><a data-runtime="pixi7" title="pixi.js 7 + pixi-spine 4: Spine 3.8 – 4.1 exports">Spine 3.8–4.1</a><a data-runtime="pixi8" title="pixi.js 8 + spine-pixi-v8: Spine 4.2 exports">Spine 4.2</a></span>
+    <input id="events-file" type="file" accept=".json,application/json" hidden>
+  </div>
+  <div id="playground"></div>
+  <dialog id="url-dialog" aria-labelledby="url-title">
+    <form method="dialog">
+      <h2 id="url-title">Load from a URL</h2>
+      <p>The <b>manifest.json</b> of a folder on a web server (make one with
+        <code>framecue-playground manifest &lt;folder&gt;</code>). The server must allow
+        cross-origin requests from this page.</p>
+      <input id="url-input" type="url" placeholder="https://assets.example.com/hero/manifest.json" required>
+      <div class="actions">
+        <button value="cancel" formnovalidate>Cancel</button>
+        <button id="url-load" value="load" class="primary">Load</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="about" aria-labelledby="about-title">
+    <div class="body">
+      <span class="tag">Demo</span>
+      <h2 id="about-title">FrameCue</h2>
+      <p>A sound designer's tool for Spine animations: place sounds on an animation's timeline, hear them
+        in sync with it, and save the result as <b>sound_events.json</b> that the game plays at runtime.</p>
+      <p>In a real project FrameCue opens over the running game. This page is a demo of it with a sample
+        gold coin symbol already set up, so you can try everything here:</p>
+      <ul>
+        <li>press <b>▶ Play</b> and pick an animation on the left,</li>
+        <li>drag a marker along the timeline to move a sound,</li>
+        <li>click a marker to change its sound, volume or channel,</li>
+        <li>or load your own Spine export and audio files.</li>
+      </ul>
+      <p class="note static-only">Nothing is uploaded: your edits stay in this browser.</p>
+    </div>
+    <div class="actions">
+      <button id="about-tour">Take the tour</button>
+      <button id="about-close" class="primary" autofocus>Start exploring</button>
+    </div>
+  </dialog>
+  <script>
+    const runtime = new URLSearchParams(location.search).get('runtime') === 'pixi8' ? 'pixi8' : 'pixi7';
+    const script = document.createElement('script');
+    script.type = 'module';
+    script.src = `build/${runtime}.js`;
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>

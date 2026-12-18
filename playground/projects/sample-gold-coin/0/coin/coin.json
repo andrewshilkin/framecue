@@ -1,0 +1,104 @@
+{
+  "skeleton": { "hash": "demoCoin01", "spine": "4.1.24", "x": -182, "y": -177, "width": 364, "height": 354 },
+  "bones": [
+    { "name": "root" },
+    { "name": "coin", "parent": "root" }
+  ],
+  "slots": [
+    { "name": "coin", "bone": "coin", "attachment": "coin" },
+    { "name": "shine", "bone": "coin", "color": "ffffff00", "attachment": "coin", "blend": "additive" }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "coin": { "coin": { "width": 280, "height": 272 } },
+        "shine": { "coin": { "width": 280, "height": 272 } }
+      }
+    }
+  ],
+  "events": {
+    "symbol_win": { "string": "--interrupt skip", "audio": "symbol_win.mp3" }
+  },
+  "animations": {
+    "idle": {
+      "slots": {
+        "coin": { "rgba": [ { "color": "ffffffff" } ] },
+        "shine": { "rgba": [ { "color": "ffffff00" }, { "time": 1, "color": "ffffff26" }, { "time": 2, "color": "ffffff00" } ] }
+      },
+      "bones": {
+        "coin": {
+          "translate": [ { "x": 0, "y": 0 }, { "time": 1, "x": 0, "y": 8 }, { "time": 2, "x": 0, "y": 0 } ],
+          "rotate": [ { "value": 0 } ],
+          "scale": [ { "x": 1, "y": 1 }, { "time": 1, "x": 1.02, "y": 1.02 }, { "time": 2, "x": 1, "y": 1 } ]
+        }
+      }
+    },
+    "stop": {
+      "slots": {
+        "coin": { "rgba": [ { "color": "ffffff00" }, { "time": 0.1, "color": "ffffffff" } ] },
+        "shine": { "rgba": [ { "color": "ffffff00" } ] }
+      },
+      "bones": {
+        "coin": {
+          "translate": [ { "x": 0, "y": 220 }, { "time": 0.2, "x": 0, "y": 0 }, { "time": 0.3, "x": 0, "y": 18 }, { "time": 0.4, "x": 0, "y": 0 } ],
+          "rotate": [ { "value": 0 } ],
+          "scale": [
+            { "x": 0.9, "y": 1.1 },
+            { "time": 0.2, "x": 1.15, "y": 0.82 },
+            { "time": 0.3, "x": 0.96, "y": 1.04 },
+            { "time": 0.4, "x": 1.04, "y": 0.96 },
+            { "time": 0.5, "x": 1, "y": 1 }
+          ]
+        }
+      }
+    },
+    "win": {
+      "slots": {
+        "coin": { "rgba": [ { "color": "ffffffff" } ] },
+        "shine": {
+          "rgba": [
+            { "color": "ffffff00" },
+            { "time": 0.3, "color": "ffffffb3" },
+            { "time": 0.6, "color": "ffffff00" },
+            { "time": 0.9, "color": "ffffffb3" },
+            { "time": 1.4, "color": "ffffff00" }
+          ]
+        }
+      },
+      "bones": {
+        "coin": {
+          "translate": [ { "x": 0, "y": 0 } ],
+          "rotate": [
+            { "value": 0 },
+            { "time": 0.15, "value": -8 },
+            { "time": 0.45, "value": 8 },
+            { "time": 0.75, "value": -5 },
+            { "time": 1, "value": 0 }
+          ],
+          "scale": [
+            { "x": 1, "y": 1 },
+            { "time": 0.3, "x": 1.25, "y": 1.25 },
+            { "time": 0.6, "x": 1.12, "y": 1.12 },
+            { "time": 0.9, "x": 1.25, "y": 1.25 },
+            { "time": 1.4, "x": 1, "y": 1 }
+          ]
+        }
+      },
+      "events": [ { "time": 0, "name": "symbol_win" } ]
+    },
+    "lose": {
+      "slots": {
+        "coin": { "rgba": [ { "color": "ffffffff" }, { "time": 0.4, "color": "6e6e6eff" }, { "time": 0.9, "color": "6e6e6eff" }, { "time": 1.2, "color": "ffffffff" } ] },
+        "shine": { "rgba": [ { "color": "ffffff00" } ] }
+      },
+      "bones": {
+        "coin": {
+          "translate": [ { "x": 0, "y": 0 }, { "time": 0.4, "x": 0, "y": -10 }, { "time": 0.9, "x": 0, "y": -10 }, { "time": 1.2, "x": 0, "y": 0 } ],
+          "rotate": [ { "value": 0 } ],
+          "scale": [ { "x": 1, "y": 1 }, { "time": 0.4, "x": 0.88, "y": 0.88 }, { "time": 0.9, "x": 0.88, "y": 0.88 }, { "time": 1.2, "x": 1, "y": 1 } ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+coin.png
+size: 280,272
+filter: Linear,Linear
+coin
+bounds: 0,0,280,272

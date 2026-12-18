@@ -1,0 +1,12 @@
+{
+  "projects": [
+    {
+      "name": "Sample: gold coin",
+      "events": "projects/sample-gold-coin/sound_events.json",
+      "runtime": "pixi7",
+      "assets": [
+        "projects/sample-gold-coin/0/manifest.json"
+      ]
+    }
+  ]
+}
